@@ -7,7 +7,6 @@ import { pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { finishHostFactory } from '../scripts/host-factory-imports.mjs';
 import { loadHostModule } from '../src/host-component.mjs';
-import metadata from '../package.json' with { type: 'json' };
 
 test('host factories preserve lazy imports, host identity and rejected-import retries', async t => {
   const root = await mkdtemp(join(tmpdir(), 'omd-lazy-host-'));
@@ -28,7 +27,7 @@ test('host factories preserve lazy imports, host identity and rejected-import re
   const { createModule } = await import(pathToFileURL(file));
   const calls = [], identity = Symbol('host'), native = { default: { native: true } };
   const failure = new Error('native load failed'); let fail = true;
-  const tree = { ctx: { loader: { internal: { import: async () => ({ default: { version: metadata.engines.dsh } }) } } }, import(name) {
+  const tree = { import(name) {
     calls.push(name);
     if (name === 'host-static') return { identity };
     assert.equal(name, 'koffi');
