@@ -2,6 +2,8 @@
 
 <h1 align="center">DSH Workflow</h1>
 
+> **The local development build targets DSH 0.3.0 Alpha 1.** Enable DSH Workflow first. This plugin adds budgets and progress. Execution, task spawning and recovery depend on DSH. Legacy journal replay is unavailable in this build. The release links and requirements below describe the previous public build.
+
 <p align="center"><strong>Write multi-step work as a script, run it across parallel subagents, and pick up where it stopped.</strong><br>A DeepSeek Harness plugin</p>
 
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong></p>

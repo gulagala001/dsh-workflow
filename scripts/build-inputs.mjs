@@ -33,14 +33,15 @@ export async function validateInputs() {
   await verifyHostArtifacts(root, await readJson(join(root, 'vendor/dsh.json')));
   const pkg = await readJson(join(root, 'package.json'));
   const requireBuild = createRequire(join(root, 'package.json'));
-  if (pkg.name !== 'dsh-workflow-plus' || !/^\d+\.\d+\.\d+-dsh\./.test(pkg.version) || !pkg.version.endsWith(`-dsh.${targetVersion}`) || pkg.engines?.node !== '>=24.9.0' || pkg.engines?.dsh !== targetVersion) throw Error('Package metadata must target dsh-workflow-plus and exact DSH 0.2.2-rc.3');
+  if (pkg.name !== 'dsh-workflow-plus' || !/^\d+\.\d+\.\d+-dsh\./.test(pkg.version) || !pkg.version.endsWith(`-dsh.${targetVersion}`) || pkg.engines?.node !== '>=24.9.0' || pkg.devDependencies?.['@deepseek-ai/dsh'] !== targetVersion) throw Error('Package metadata must target dsh-workflow-plus and exact DSH 0.2.2-rc.3');
   const [major, minor] = process.versions.node.split('.').map(Number);
   if (major < 24 || major === 24 && minor < 9) throw Error('Node >=24.9.0 is required');
   for (const [name, version] of Object.entries({ '@deepseek-ai/dsh': targetVersion, '@deepseek-ai/cordis': '4.1.0', '@deepseek-ai/schemastery': '3.19.0', typescript: '6.0.3' })) {
     if (pkg.devDependencies?.[name] !== version) throw Error(`Build requires devDependencies.${name}=${version}`);
   }
   for (const section of ['dependencies', 'devDependencies', 'peerDependencies']) for (const [name, version] of Object.entries(pkg[section] ?? {})) {
-    if (/^@deepseek-ai\/dsh(?:-|$)/.test(name) && version !== targetVersion) throw Error(`Mismatched host package: ${section}.${name}=${version}`);
+    if (/^@deepseek-ai\/dsh(?:-|$)/.test(name) && !(section === 'peerDependencies'
+      ? version.split(' || ').includes(targetVersion) : version === targetVersion)) throw Error(`Mismatched host package: ${section}.${name}=${version}`);
   }
   for (const [name, expected] of Object.entries(pkg.devDependencies ?? {})) {
     if (!/^@deepseek-ai\/(?:dsh(?:-|$)|cordis$|schemastery$)/.test(name)) continue;
