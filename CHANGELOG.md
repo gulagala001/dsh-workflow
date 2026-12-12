@@ -1,3 +1,29 @@
+# DSH Workflow 0.1.16 · DSH 0.3.0-rc.1
+
+[中文](#zh-0116) · [English](#en-0116)
+
+<a id="zh-0116"></a>
+
+## 中文
+
+- 改进工作流结算、清理和原生工具调用。
+- 适配 DSH 0.3.0 RC1。旧版 0.2.2 请使用对应的历史发行包。
+
+<a id="en-0116"></a>
+
+## English
+
+- Improved workflow settlement, cleanup and native tool calls.
+- Targets DSH 0.3.0 RC1. For DSH 0.2.2, use the corresponding earlier release.
+
+## 安装 / Installation
+
+DSH **0.3.0-rc.1** · Node.js **^24.22.3 || >=26.13.1**
+
+[固定安装包 / Install package](https://github.com/gulagala001/dsh-workflow/releases/download/v0.1.16-dsh.0.3.0-rc.1/dsh-workflow-plus-0.1.16-dsh.0.3.0-rc.1.tgz) · [SHA256SUMS](https://github.com/gulagala001/dsh-workflow/releases/download/v0.1.16-dsh.0.3.0-rc.1/SHA256SUMS)
+
+---
+
 # DSH Workflow 0.1.15 · DSH 0.2.2-rc.3
 
 [中文](#zh-0115) · [English](#en-0115)

@@ -2,7 +2,7 @@
 
 <h1 align="center">DSH Workflow</h1>
 
-> **本地开发版支持 DSH 0.3.0 Alpha 1。** 先启用 DSH 工作流，再启用本插件添加预算和进度。执行、子任务及中断恢复取决于原生服务。旧版独立引擎的日志续跑功能不适用于此构建。下方发布链接和版本要求对应此前的公开版本。
+> **[DSH 0.3.0 RC1 · 0.1.16](https://github.com/gulagala001/dsh-workflow/releases/latest)** · 请下载 RC1 的 .tgz 包。下方旧版安装链接供 DSH 0.2.2 使用。 先启用 DSH 工作流，再启用本插件添加预算和进度。执行、子任务及中断恢复取决于原生服务。旧版独立引擎的日志续跑功能不适用于此构建。
 
 <p align="center"><strong>把多步任务写成脚本，交给多个子代理并行去做，中断了还能接着跑。</strong><br>DeepSeek Harness 插件</p>
 
