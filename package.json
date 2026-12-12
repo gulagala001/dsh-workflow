@@ -1,6 +1,6 @@
 {
   "name": "dsh-workflow-plus",
-  "version": "0.1.16-dsh.0.2.2-rc.3",
+  "version": "0.1.16-dsh.0.3.0-rc.1",
   "description": "JavaScript workflows for DeepSeek Harness with native subagents and jobs, resumable runs, token targets and worktree isolation.",
   "type": "module",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "orchestration"
   ],
   "engines": {
-    "node": ">=24.9.0",
+    "node": "^24.22.3 || >=26.13.1",
     "dsh": "*"
   },
   "packageManager": "pnpm@11.28.5",
@@ -74,9 +74,9 @@
     "@deepseek-ai/dsh-brand": "0.2.2-rc.3"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "4.1.0 || 4.2.0-alpha.4",
-    "@deepseek-ai/schemastery": "3.19.0 || 3.20.0-alpha.4",
-    "@deepseek-ai/dsh-llm": "0.2.2-rc.3 || 0.3.0-alpha.1"
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/schemastery": "3.20.0",
+    "@deepseek-ai/dsh-llm": "0.3.0-rc.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/cordis": {
